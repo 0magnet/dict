@@ -14,8 +14,8 @@ import (
 	"context"
 	"io"
 
-	"github.com/0magnet/sh/v3/interp"
 	"github.com/0magnet/websh/shell"
+	"mvdan.cc/sh/v3/interp"
 
 	"github.com/0magnet/dict/cmd"
 	"github.com/0magnet/dict/web/fetch"

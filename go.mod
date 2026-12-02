@@ -5,14 +5,14 @@ go 1.26.6
 require (
 	github.com/0magnet/afero v1.15.1-0.20261003211811-482680d00992
 	github.com/0magnet/calvin v0.0.1-0.20261125222219-4228c77b6748
-	github.com/0magnet/sh/v3 v3.13.2-0.20261024150911-145e01c63128
 	github.com/0magnet/termanim v0.0.1-0.20261126152851-8fa12c98faa6
-	github.com/0magnet/websh v0.0.1-0.20261128195057-47d4c20aba7c
+	github.com/0magnet/websh v0.0.1-0.20261202193304-984105f67b56
 	github.com/clipperhouse/displaywidth v0.11.0
 	github.com/gdamore/tcell/v3 v3.6.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.1.0
 	golang.org/x/term v0.48.0
+	mvdan.cc/sh/v3 v3.15.0
 )
 
 require (

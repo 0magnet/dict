@@ -16,15 +16,6 @@ github.com/0magnet/coloredcobra
 # github.com/0magnet/img2txt-go v0.0.1-0.20261125222217-cb06518f5b4d
 ## explicit; go 1.26.0
 github.com/0magnet/img2txt-go/shape
-# github.com/0magnet/sh/v3 v3.13.2-0.20261024150911-145e01c63128
-## explicit; go 1.26.0
-github.com/0magnet/sh/v3/expand
-github.com/0magnet/sh/v3/fileutil
-github.com/0magnet/sh/v3/internal
-github.com/0magnet/sh/v3/internal/arithm
-github.com/0magnet/sh/v3/interp
-github.com/0magnet/sh/v3/pattern
-github.com/0magnet/sh/v3/syntax
 # github.com/0magnet/termanim v0.0.1-0.20261126152851-8fa12c98faa6
 ## explicit; go 1.26.0
 github.com/0magnet/termanim/canvas
@@ -33,7 +24,7 @@ github.com/0magnet/termanim/matrix/backdrop
 # github.com/0magnet/u-root v0.16.1-0.20261003214924-44e47b732754
 ## explicit; go 1.26.6
 github.com/0magnet/u-root/pkg/ls
-# github.com/0magnet/websh v0.0.1-0.20261128195057-47d4c20aba7c
+# github.com/0magnet/websh v0.0.1-0.20261202193304-984105f67b56
 ## explicit; go 1.26.6
 github.com/0magnet/websh/progressive
 github.com/0magnet/websh/shell
@@ -120,3 +111,12 @@ golang.org/x/text/encoding/internal/identifier
 golang.org/x/text/runes
 golang.org/x/text/transform
 golang.org/x/text/unicode/norm
+# mvdan.cc/sh/v3 v3.15.0
+## explicit; go 1.26.0
+mvdan.cc/sh/v3/expand
+mvdan.cc/sh/v3/fileutil
+mvdan.cc/sh/v3/internal
+mvdan.cc/sh/v3/internal/arithm
+mvdan.cc/sh/v3/interp
+mvdan.cc/sh/v3/pattern
+mvdan.cc/sh/v3/syntax

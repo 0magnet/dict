@@ -8,14 +8,12 @@ github.com/0magnet/coloredcobra v1.0.4-0.20261012213101-faa6bd8f94c5 h1:EitsijGO
 github.com/0magnet/coloredcobra v1.0.4-0.20261012213101-faa6bd8f94c5/go.mod h1:XOyBWsYWPuG3gboQHaOve/ubY8HaTqCGjJ+791sF5cM=
 github.com/0magnet/img2txt-go v0.0.1-0.20261125222217-cb06518f5b4d h1:BRTcAsY/V4jkCZXq20eWWxn7NHoVh/AZbTMnaAJNKO4=
 github.com/0magnet/img2txt-go v0.0.1-0.20261125222217-cb06518f5b4d/go.mod h1:SO1pJ+kD+8bL1SnSM+wG6m2r10kgI2ZOfa6cv3MZw2Y=
-github.com/0magnet/sh/v3 v3.13.2-0.20261024150911-145e01c63128 h1:ABhMGezW+gg1dkCEPIkykz+GZEHA8+/a7Lg6JosyBFQ=
-github.com/0magnet/sh/v3 v3.13.2-0.20261024150911-145e01c63128/go.mod h1:lkiwBghlcHik7Hli9029uD/KoJSNyBOUCCYd02IQHi4=
 github.com/0magnet/termanim v0.0.1-0.20261126152851-8fa12c98faa6 h1:3zGuZvaJDUq+p4eNHmwOsgdj0brJYWG6R8Py8oFIIJI=
 github.com/0magnet/termanim v0.0.1-0.20261126152851-8fa12c98faa6/go.mod h1:xVNLqzvo2D6wVlou4JB+IQ053wYDt8TCX0GeM7iKRh8=
 github.com/0magnet/u-root v0.16.1-0.20261003214924-44e47b732754 h1:wK2MncQOnEea7yqiOHvv3oD89sc+YC1dAw4zw1o48mQ=
 github.com/0magnet/u-root v0.16.1-0.20261003214924-44e47b732754/go.mod h1:9N1kqBjNdAUT/pfrWKyty4zS5ZQgG1OvsTmhdcpAWB0=
-github.com/0magnet/websh v0.0.1-0.20261128195057-47d4c20aba7c h1:62R+wTvs840VtwAnZXEPeFXehRbgvzajTkj9g+irSpE=
-github.com/0magnet/websh v0.0.1-0.20261128195057-47d4c20aba7c/go.mod h1:KoekIkof4YEX1srnajfgcL9COHzFWrwZTeBferQJChM=
+github.com/0magnet/websh v0.0.1-0.20261202193304-984105f67b56 h1:v0gE8jH80AZ87IrECSYn6Oga1K26NVCmu827kx/ZRSU=
+github.com/0magnet/websh v0.0.1-0.20261202193304-984105f67b56/go.mod h1:89As6jRY0jZBq0QOgFdn36MD4+T2rSrbo3HCPqlqIaI=
 github.com/0magnet/winbox-go v0.0.1-0.20261126152900-d5f76c817f58 h1:wEQZBY8atdqx6LF3OccCxhotvNRrTyv7z4j3U9EQ2X0=
 github.com/0magnet/winbox-go v0.0.1-0.20261126152900-d5f76c817f58/go.mod h1:Vm3O/5rP9Pd+BEC+JjL32QWPE3D6ZCPEbsQcG/exDPw=
 github.com/0magnet/xterm-go v0.0.1-0.20261123110635-ef9c274ca8f7 h1:Sj7vKvk4Vi/z1aIhwL9R/g78pdHtMBusRYxt3fvF0mc=
@@ -106,3 +104,5 @@ golang.org/x/tools v0.1.12/go.mod h1:hNGJHUnrk76NpqgfD5Aqm5Crs+Hm0VOH/i9J2+nxYbc
 golang.org/x/tools v0.6.0/go.mod h1:Xwgl3UAJ/d3gWutnCtw505GrjyAbvKui8lOU390QaIU=
 golang.org/x/xerrors v0.0.0-20190717185122-a985d3407aa7/go.mod h1:I/5z698sn9Ka8TeJc9MKroUUfqBBauWjQqLJ2OPfmY0=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
+mvdan.cc/sh/v3 v3.15.0 h1:qGePM7p8RUmyazU6Gi9meJgKEahtiYny1/+3mTyUmsA=
+mvdan.cc/sh/v3 v3.15.0/go.mod h1:aw88YuG4RsL9nGYgFX6kUamy1LoPBE6nS8enb4agjRI=
