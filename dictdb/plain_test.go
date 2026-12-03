@@ -5,6 +5,7 @@ import (
 	"compress/gzip"
 	"io"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/0magnet/dict/dictdb"
@@ -53,6 +54,33 @@ func TestOpenSniffsGzip(t *testing.T) {
 		b, berr := got.Lookup(w)
 		if aerr != nil || berr != nil || len(a) == 0 || len(a) != len(b) || a[0] != b[0] {
 			t.Errorf("%s: dictzip %q (%v), plain %q (%v)", w, a, aerr, b, berr)
+		}
+	}
+}
+
+// GCIDE indexes other words' entries under lower-case "a" and "gripe"; asked
+// for "A" or "Gripe", the entries spelled that way come first.
+func TestLookupPrefersExactCase(t *testing.T) {
+	dz, err := os.ReadFile("../data/dictd/gcide.dict.dz")
+	if err != nil {
+		t.Skip(err)
+	}
+	idx, err := os.ReadFile("../data/dictd/gcide.index.gz")
+	if err != nil {
+		t.Skip(err)
+	}
+	r, err := dictdb.IndexReader(idx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	db, err := dictdb.Open("gcide", r, bytes.NewReader(dz))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for word, want := range map[string]string{"A": `A \A\`, "Gripe": `Gripe \Gripe\`} {
+		got, err := db.Lookup(word)
+		if err != nil || len(got) == 0 || !strings.HasPrefix(got[0], want) {
+			t.Errorf("%s: first entry %.40q, %v; want it to begin %q", word, got, err, want)
 		}
 	}
 }

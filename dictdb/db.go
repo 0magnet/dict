@@ -43,6 +43,7 @@ func decodeB64(s string) (int64, error) {
 
 type entry struct {
 	word   string // lower-cased headword, for matching
+	orig   string // the headword as the index spells it
 	offset int64
 	length int64
 }
@@ -133,7 +134,7 @@ func Open(name string, index io.Reader, data io.ReaderAt) (*DB, error) {
 			}
 			continue
 		}
-		db.entries = append(db.entries, entry{strings.ToLower(f[0]), off, length})
+		db.entries = append(db.entries, entry{strings.ToLower(f[0]), f[0], off, length})
 	}
 	if err := sc.Err(); err != nil {
 		return nil, fmt.Errorf("%s index: %w", name, err)
@@ -160,9 +161,18 @@ func (d *DB) Lookup(word string) ([]string, error) {
 	w := strings.ToLower(word)
 	i := sort.Search(len(d.entries), func(i int) bool { return d.entries[i].word >= w })
 
-	var out []string
+	var hits []entry
 	for ; i < len(d.entries) && d.entries[i].word == w; i++ {
-		b, err := d.z.get(d.entries[i].offset, d.entries[i].length)
+		hits = append(hits, d.entries[i])
+	}
+	// GCIDE files entries for other words under lower-case "a", "gripe" and
+	// the like. Folding case made those lead for "A" and "Gripe", so the
+	// entries spelled as asked for go first.
+	sort.SliceStable(hits, func(a, b int) bool { return hits[a].orig == word && hits[b].orig != word })
+
+	var out []string
+	for _, e := range hits {
+		b, err := d.z.get(e.offset, e.length)
 		if err != nil {
 			return nil, err
 		}
