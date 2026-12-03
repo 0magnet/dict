@@ -60,9 +60,16 @@ func main() {
 		return
 	}
 
-	// ?run= submits commands as though typed, so a link can show a
-	// result rather than a prompt someone has to know what to do with.
-	for _, c := range linked() {
+	// The page opens with dict running, since the picker is what it is for:
+	// Ctrl+C leaves it for the prompt, where every other subcommand and flag
+	// is typed, and typing dict brings it back. ?run= replaces that with
+	// commands of the link's own, submitted as though typed, so a link can show
+	// a result.
+	cmds := linked()
+	if len(cmds) == 0 {
+		cmds = []string{"dict"}
+	}
+	for _, c := range cmds {
 		sess.Submit(c)
 	}
 
