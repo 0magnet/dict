@@ -16,8 +16,6 @@
 package fetch
 
 import (
-	"bytes"
-	"compress/gzip"
 	"fmt"
 	"io"
 	"sync"
@@ -32,15 +30,14 @@ import (
 // is the repository, so that data/dictd/gcide.dict.dz is where it says.
 func Dictionaries(base string) data.Fetcher {
 	return func(name, index, body string) (dictdb.Dictionary, error) {
-		gz, err := getAll(base + index)
+		raw, err := getAll(base + index)
 		if err != nil {
 			return nil, fmt.Errorf("%s index: %w", name, err)
 		}
-		zr, err := gzip.NewReader(bytes.NewReader(gz))
+		zr, err := dictdb.IndexReader(raw)
 		if err != nil {
 			return nil, fmt.Errorf("%s index: %w", name, err)
 		}
-		defer zr.Close() //nolint:errcheck // read-only
 		return dictdb.Open(name, zr, &ranged{url: base + body})
 	}
 }

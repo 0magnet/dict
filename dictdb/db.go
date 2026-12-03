@@ -3,6 +3,7 @@ package dictdb
 import (
 	"bufio"
 	"bytes"
+	"compress/gzip"
 	"fmt"
 	"io"
 	"sort"
@@ -51,7 +52,7 @@ type DB struct {
 	name    string // short id, e.g. "gcide"
 	title   string // human-readable, from the 00databaseshort entry
 	entries []entry
-	z       *dictzip
+	z       body
 }
 
 // Name returns the short id of the dictionary.
@@ -66,9 +67,45 @@ type ReaderAtSizer interface {
 	io.ReaderAt
 }
 
+// body is a dictionary's text, addressed by uncompressed offset.
+type body interface {
+	get(off, length int64) ([]byte, error)
+}
+
+// plain is a body that is not compressed at all.
+type plain struct{ r io.ReaderAt }
+
+func (p plain) get(off, length int64) ([]byte, error) {
+	if off < 0 || length < 0 {
+		return nil, fmt.Errorf("dict: negative offset or length")
+	}
+	b := make([]byte, length)
+	n, err := p.r.ReadAt(b, off)
+	if n == 0 && err != nil && length > 0 {
+		return nil, err
+	}
+	return b[:n], nil
+}
+
+// openBody picks the reader for a body: dictzip when it starts with the gzip
+// magic, plain text otherwise. A host that serves a .dz with Content-Encoding:
+// gzip has the browser inflate it before anyone sees it, and what arrives is
+// the .dict itself.
+func openBody(r io.ReaderAt) (body, error) {
+	var magic [2]byte
+	n, err := r.ReadAt(magic[:], 0)
+	if n == 2 && magic != [2]byte{0x1f, 0x8b} {
+		return plain{r}, nil
+	}
+	if n < 2 && err != nil {
+		return nil, fmt.Errorf("dict: short file: %w", err)
+	}
+	return newDictzip(r)
+}
+
 // Open builds a DB from the contents of a .index file and a .dict.dz body.
-func Open(name string, index io.Reader, body io.ReaderAt) (*DB, error) {
-	z, err := newDictzip(body)
+func Open(name string, index io.Reader, data io.ReaderAt) (*DB, error) {
+	z, err := openBody(data)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", name, err)
 	}
@@ -139,4 +176,14 @@ func (d *DB) Has(word string) bool {
 	w := strings.ToLower(word)
 	i := sort.Search(len(d.entries), func(i int) bool { return d.entries[i].word >= w })
 	return i < len(d.entries) && d.entries[i].word == w
+}
+
+// IndexReader reads a downloaded .index, which is gzipped unless the host
+// (or the browser, on one that sends Content-Encoding: gzip) has already
+// inflated it. The gzip magic tells which.
+func IndexReader(b []byte) (io.Reader, error) {
+	if len(b) >= 2 && b[0] == 0x1f && b[1] == 0x8b {
+		return gzip.NewReader(bytes.NewReader(b))
+	}
+	return bytes.NewReader(b), nil
 }
