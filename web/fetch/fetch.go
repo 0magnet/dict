@@ -16,6 +16,7 @@
 package fetch
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"sync"
@@ -68,6 +69,14 @@ func (r *ranged) ReadAt(p []byte, off int64) (int, error) {
 	defer r.mu.Unlock()
 	if r.whole == nil {
 		b, whole, err := get(r.url, off, int64(len(p)))
+		var se statusError
+		if errors.As(err, &se) {
+			// A host that answers a ranged request with an error (itch's CDN
+			// sends a 500) may still serve the file: ask again for all of it,
+			// once, and keep it.
+			b, _, err = get(r.url, 0, 0)
+			whole = true
+		}
 		if err != nil {
 			return 0, err
 		}
@@ -92,6 +101,11 @@ func copyAt(p, b []byte) (int, error) {
 	}
 	return n, nil
 }
+
+// statusError is a response that was neither 200 nor 206.
+type statusError int
+
+func (e statusError) Error() string { return fmt.Sprintf("HTTP %d", int(e)) }
 
 // get fetches url, optionally a byte range. length 0 means the whole file.
 // whole reports that a range was asked for and the server sent the entire
@@ -145,7 +159,7 @@ func get(url string, off, length int64) (b []byte, whole bool, err error) {
 		// was asked for. Anything else has no body worth reading.
 		st := resp.Get("status").Int()
 		if st != 200 && st != 206 {
-			done <- result{err: fmt.Errorf("%s: HTTP %d", url, st)}
+			done <- result{err: fmt.Errorf("%s: %w", url, statusError(st))}
 			return nil
 		}
 		whole = length > 0 && st == 200
