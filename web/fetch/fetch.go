@@ -20,6 +20,7 @@ import (
 	"compress/gzip"
 	"fmt"
 	"io"
+	"sync"
 	"syscall/js"
 
 	"github.com/0magnet/dict/data"
@@ -31,7 +32,7 @@ import (
 // is the repository, so that data/dictd/gcide.dict.dz is where it says.
 func Dictionaries(base string) data.Fetcher {
 	return func(name, index, body string) (dictdb.Dictionary, error) {
-		gz, err := get(base+index, 0, 0)
+		gz, err := getAll(base + index)
 		if err != nil {
 			return nil, fmt.Errorf("%s index: %w", name, err)
 		}
@@ -44,18 +45,48 @@ func Dictionaries(base string) data.Fetcher {
 	}
 }
 
+// getAll fetches a whole file.
+func getAll(url string) ([]byte, error) {
+	b, _, err := get(url, 0, 0)
+	return b, err
+}
+
 // ranged reads a URL through ranged GETs, which is what lets dictzip's
 // random access survive the trip to a static file server.
-type ranged struct{ url string }
+//
+// A host that ignores Range answers 200 with the whole file. That answer is
+// kept, and every later read is served from it, so such a host costs one
+// download of the file rather than one per lookup.
+type ranged struct {
+	url   string
+	mu    sync.Mutex
+	whole []byte // the entire file, once a server has sent it
+}
 
 func (r *ranged) ReadAt(p []byte, off int64) (int, error) {
 	if len(p) == 0 {
 		return 0, nil
 	}
-	b, err := get(r.url, off, int64(len(p)))
-	if err != nil {
-		return 0, err
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.whole == nil {
+		b, whole, err := get(r.url, off, int64(len(p)))
+		if err != nil {
+			return 0, err
+		}
+		if !whole {
+			return copyAt(p, b)
+		}
+		r.whole = b
 	}
+	if off >= int64(len(r.whole)) {
+		return 0, io.EOF
+	}
+	return copyAt(p, r.whole[off:])
+}
+
+// copyAt fills p from b, which starts where p was asked for.
+func copyAt(p, b []byte) (int, error) {
 	n := copy(p, b)
 	if n < len(p) {
 		// Short is normal here: the header probe asks for more than the
@@ -66,14 +97,17 @@ func (r *ranged) ReadAt(p []byte, off int64) (int, error) {
 }
 
 // get fetches url, optionally a byte range. length 0 means the whole file.
+// whole reports that a range was asked for and the server sent the entire
+// file anyway (200, not 206), so b starts at 0 rather than at off.
 //
 // This blocks the calling goroutine on the browser's event loop, which is
 // safe only because it is never the main one: websh runs a command on its
 // own goroutine, so the loop keeps turning and the promise can settle.
-func get(url string, off, length int64) ([]byte, error) {
+func get(url string, off, length int64) (b []byte, whole bool, err error) {
 	type result struct {
-		b   []byte
-		err error
+		b     []byte
+		whole bool
+		err   error
 	}
 	done := make(chan result, 1)
 
@@ -104,7 +138,7 @@ func get(url string, off, length int64) ([]byte, error) {
 		u8 := js.Global().Get("Uint8Array").New(args[0])
 		b := make([]byte, u8.Get("length").Int())
 		js.CopyBytesToGo(b, u8)
-		done <- result{b: b}
+		done <- result{b: b, whole: whole}
 		return nil
 	})
 
@@ -112,10 +146,12 @@ func get(url string, off, length int64) ([]byte, error) {
 		resp := args[0]
 		// 206 for a served range, 200 when the server ignored it or none
 		// was asked for. Anything else has no body worth reading.
-		if st := resp.Get("status").Int(); st != 200 && st != 206 {
+		st := resp.Get("status").Int()
+		if st != 200 && st != 206 {
 			done <- result{err: fmt.Errorf("%s: HTTP %d", url, st)}
 			return nil
 		}
+		whole = length > 0 && st == 200
 		resp.Call("arrayBuffer").Call("then", onBuf).Call("catch", onErr)
 		return nil
 	})
@@ -124,20 +160,5 @@ func get(url string, off, length int64) ([]byte, error) {
 
 	r := <-done
 	release()
-	if r.err != nil {
-		return nil, r.err
-	}
-	// A server that ignores Range hands back the whole file; take the
-	// slice that was asked for so the caller sees what it expected.
-	if length > 0 && int64(len(r.b)) > length && off > 0 {
-		if off >= int64(len(r.b)) {
-			return nil, io.EOF
-		}
-		end := off + length
-		if end > int64(len(r.b)) {
-			end = int64(len(r.b))
-		}
-		return r.b[off:end], nil
-	}
-	return r.b, nil
+	return r.b, r.whole, r.err
 }
