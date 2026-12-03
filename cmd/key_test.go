@@ -130,3 +130,12 @@ func TestDecodeEndOfInput(t *testing.T) {
 	}
 	r.Close() //nolint:errcheck,gosec // as above
 }
+
+func TestDecodeDefinitionScroll(t *testing.T) {
+	keyTest(t, []byte("\x1b[1;2A\x1b[1;2B"), []keyKind{keyDefUp, keyDefDown})
+	keyTest(t, []byte("\x1b[1;5A\x1b[1;3B"), []keyKind{keyDefUp, keyDefDown})
+	keyTest(t, []byte("\x1b[5;2~\x1b[6;2~"), []keyKind{keyDefPageUp, keyDefPageDown})
+	keyTest(t, []byte{0x02, 0x06}, []keyKind{keyDefPageUp, keyDefPageDown})
+	// A bare "1" parameter is still the plain arrow.
+	keyTest(t, []byte("\x1b[1;1A"), []keyKind{keyUp})
+}

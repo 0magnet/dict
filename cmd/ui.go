@@ -67,6 +67,7 @@ type ui struct {
 	defWidth int      // width it was wrapped for
 	defLines []string // wrapped, ready to draw
 	defTitle string   // which dictionary answered
+	defOff   int      // first definition line shown, when it is longer than the pane
 }
 
 // openTTY returns the terminal the picker draws on, a way to ask its size, and
@@ -320,6 +321,14 @@ func runInteractive(p pick) (string, error) {
 			u.move(u.up() * u.listRows())
 		case keyPageDown:
 			u.move(-u.up() * u.listRows())
+		case keyDefUp:
+			u.scrollDef(-1)
+		case keyDefDown:
+			u.scrollDef(1)
+		case keyDefPageUp:
+			u.scrollDef(-u.defPage())
+		case keyDefPageDown:
+			u.scrollDef(u.defPage())
 		case keyHome:
 			u.sel, u.off = 0, 0
 		case keyEnd:
@@ -544,6 +553,9 @@ func (u *ui) definition(width int) []string {
 	if word == u.defWord && width == u.defWidth {
 		return u.defLines
 	}
+	if word != u.defWord {
+		u.defOff = 0
+	}
 	u.defWord, u.defWidth = word, width
 
 	// A row in the tail is asked of the tail's own source first. The
@@ -633,7 +645,7 @@ func (u *ui) draw() {
 
 	var right []string
 	if pane {
-		right = u.definition(defW)
+		right = u.defWindow(u.definition(defW), defW)
 	}
 
 	prompt := "> " + string(u.query) + sgrDim + "▏" + sgrReset
@@ -838,4 +850,44 @@ func or(s, alt string) string {
 		return alt
 	}
 	return s
+}
+
+// defText is how many definition lines fit above the scroll indicator, which
+// takes the last row of the pane whenever the definition is longer than it.
+func (u *ui) defText() int {
+	if len(u.defLines) <= u.listRows() {
+		return u.listRows()
+	}
+	return max(u.listRows()-1, 1)
+}
+
+// defPage is how far a page key scrolls the definition.
+func (u *ui) defPage() int { return max(u.defText()-1, 1) }
+
+// scrollDef moves the definition by d lines, within the text.
+func (u *ui) scrollDef(d int) {
+	u.defOff = max(min(u.defOff+d, len(u.defLines)-u.defText()), 0)
+}
+
+// defWindow cuts the definition to the pane. One that does not fit shows the
+// part from defOff and a last row saying what lies above and below, and how
+// to scroll, so text below the fold is never simply missing.
+func (u *ui) defWindow(lines []string, w int) []string {
+	rows := u.listRows()
+	if len(lines) <= rows {
+		u.defOff = 0
+		return lines
+	}
+	u.scrollDef(0)
+	text := u.defText()
+	out := append([]string{}, lines[u.defOff:u.defOff+text]...)
+	arrows := "▲▼"
+	switch {
+	case u.defOff == 0:
+		arrows = " ▼"
+	case u.defOff+text >= len(lines):
+		arrows = "▲ "
+	}
+	hint := fmt.Sprintf("%s lines %d-%d of %d · Shift+↑↓ scroll · Ctrl-F/B page", arrows, u.defOff+1, u.defOff+text, len(lines))
+	return append(out, sgrDim+truncate(hint, w)+sgrReset)
 }

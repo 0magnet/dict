@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"bytes"
 	"io"
 	"time"
 	"unicode/utf8"
@@ -20,10 +21,14 @@ const (
 	keyHome
 	keyEnd
 	keyTab
-	keyDeleteWord // Ctrl-W
-	keyToggleDefs // Ctrl-T
-	keyClearLine  // Ctrl-U
-	keyInterrupt  // Ctrl-C, Ctrl-D
+	keyDeleteWord  // Ctrl-W
+	keyToggleDefs  // Ctrl-T
+	keyClearLine   // Ctrl-U
+	keyInterrupt   // Ctrl-C, Ctrl-D
+	keyDefUp       // Shift+Up, Alt+Up, Ctrl+Up: scroll the definition
+	keyDefDown     // the same, down
+	keyDefPageUp   // Shift+PgUp, Ctrl-B
+	keyDefPageDown // Shift+PgDn, Ctrl-F
 	keyIgnore
 )
 
@@ -101,6 +106,10 @@ func (kr *keyReader) readKey() (key, bool) {
 		return key{kind: keyDown}, true
 	case 0x10: // Ctrl-P
 		return key{kind: keyUp}, true
+	case 0x02: // Ctrl-B
+		return key{kind: keyDefPageUp}, true
+	case 0x06: // Ctrl-F
+		return key{kind: keyDefPageDown}, true
 	case 0x1b:
 		return kr.readEscape(), true
 	}
@@ -150,8 +159,14 @@ func (kr *keyReader) readEscape() key {
 		}
 		switch c {
 		case 'A':
+			if modified(params) {
+				return key{kind: keyDefUp}
+			}
 			return key{kind: keyUp}
 		case 'B':
+			if modified(params) {
+				return key{kind: keyDefDown}
+			}
 			return key{kind: keyDown}
 		case 'H':
 			return key{kind: keyHome}
@@ -167,10 +182,21 @@ func (kr *keyReader) readEscape() key {
 				return key{kind: keyPageUp}
 			case "6":
 				return key{kind: keyPageDown}
+			case "5;2", "5;3", "5;5":
+				return key{kind: keyDefPageUp}
+			case "6;2", "6;3", "6;5":
+				return key{kind: keyDefPageDown}
 			}
 			return key{kind: keyIgnore}
 		default:
 			return key{kind: keyIgnore}
 		}
 	}
+}
+
+// modified reports a CSI parameter list that carries a modifier, as the
+// "1;2" in Shift+Up does. A bare "1" or nothing is the key on its own.
+func modified(params []byte) bool {
+	i := bytes.IndexByte(params, ';')
+	return i >= 0 && string(params[i+1:]) != "1"
 }

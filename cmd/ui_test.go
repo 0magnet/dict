@@ -378,3 +378,33 @@ func TestHeaderLeavesRoomForItself(t *testing.T) {
 		t.Errorf("listRows = %d on a terminal too short for the frame, want at least 1", got)
 	}
 }
+
+func TestDefinitionScrolls(t *testing.T) {
+	u := newTestUI(3, false) // 12 rows, so 8 list rows
+	for i := 0; i < 30; i++ {
+		u.defLines = append(u.defLines, "line")
+	}
+	text := u.defText()
+	if text != u.listRows()-1 {
+		t.Fatalf("text rows = %d, want %d", text, u.listRows()-1)
+	}
+	got := u.defWindow(u.defLines, 60)
+	if len(got) != u.listRows() || !strings.Contains(got[len(got)-1], "▼") || strings.Contains(got[len(got)-1], "▲") {
+		t.Errorf("top of a long definition: last row %q", got[len(got)-1])
+	}
+	u.scrollDef(1000)
+	got = u.defWindow(u.defLines, 60)
+	if u.defOff != 30-text || !strings.Contains(got[len(got)-1], "▲") || strings.Contains(got[len(got)-1], "▼") {
+		t.Errorf("bottom: off %d, last row %q", u.defOff, got[len(got)-1])
+	}
+	u.scrollDef(-1000)
+	if u.defOff != 0 {
+		t.Errorf("scrolling past the top left off = %d", u.defOff)
+	}
+	// One that fits has no indicator and no offset.
+	u.defLines = u.defLines[:3]
+	u.defOff = 2
+	if got := u.defWindow(u.defLines, 60); len(got) != 3 || u.defOff != 0 {
+		t.Errorf("short definition: %d rows, off %d", len(got), u.defOff)
+	}
+}
