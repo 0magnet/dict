@@ -13,12 +13,12 @@ github.com/0magnet/calvin/clihelp
 # github.com/0magnet/img2txt-go v0.0.1-0.20261125222217-cb06518f5b4d
 ## explicit; go 1.26.0
 github.com/0magnet/img2txt-go/shape
-# github.com/0magnet/termanim v0.0.1-0.20261203214028-ba97bce460fc
+# github.com/0magnet/termanim v0.0.1-0.20261204024842-ce281e7e5543
 ## explicit; go 1.26.0
 github.com/0magnet/termanim/canvas
 github.com/0magnet/termanim/matrix
 github.com/0magnet/termanim/matrix/backdrop
-# github.com/0magnet/websh v0.0.1-0.20261204024156-b5605da3906a
+# github.com/0magnet/websh v0.0.1-0.20261204025519-d2e7d2746ed4
 ## explicit; go 1.27.0
 github.com/0magnet/websh/progressive
 github.com/0magnet/websh/shell
