@@ -5,8 +5,8 @@ go 1.27.0
 require (
 	github.com/0magnet/afero v1.15.1-0.20261003211811-482680d00992
 	github.com/0magnet/calvin v0.0.1-0.20261202204712-d5f13fc85265
-	github.com/0magnet/termanim v0.0.1-0.20261205144212-e9d301a9e2d3
-	github.com/0magnet/websh v0.0.1-0.20261205144234-3673f69c6ff5
+	github.com/0magnet/termanim v0.0.1-0.20261206144048-cb5661990635
+	github.com/0magnet/websh v0.0.1-0.20261207171757-eb7d5bfc16e2
 	github.com/clipperhouse/displaywidth v0.11.0
 	github.com/gdamore/tcell/v3 v3.6.0
 	github.com/spf13/cobra v1.10.2
