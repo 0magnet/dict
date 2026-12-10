@@ -3,7 +3,7 @@
 github.com/0magnet/afero
 github.com/0magnet/afero/internal/common
 github.com/0magnet/afero/mem
-# github.com/0magnet/bottle v0.0.1-0.20261204170620-754a3da38e36
+# github.com/0magnet/bottle v0.0.1-0.20261210171325-9462206cff50
 ## explicit; go 1.24
 github.com/0magnet/bottle/proc
 # github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
@@ -13,12 +13,12 @@ github.com/0magnet/calvin/clihelp
 # github.com/0magnet/img2txt-go v0.0.1-0.20261209190716-9fb33547bf7e
 ## explicit; go 1.26.0
 github.com/0magnet/img2txt-go/shape
-# github.com/0magnet/termanim v0.0.1-0.20261209190805-166310c90ad3
+# github.com/0magnet/termanim v0.0.1-0.20261209192248-b58a2cc06936
 ## explicit; go 1.26.0
 github.com/0magnet/termanim/canvas
 github.com/0magnet/termanim/matrix
 github.com/0magnet/termanim/matrix/backdrop
-# github.com/0magnet/websh v0.0.1-0.20261209191220-9558fdb86a16
+# github.com/0magnet/websh v0.0.1-0.20261210210426-6ba74935ca4c
 ## explicit; go 1.27.0
 github.com/0magnet/websh/progressive
 github.com/0magnet/websh/shell
@@ -26,14 +26,14 @@ github.com/0magnet/websh/shell/browser
 github.com/0magnet/websh/shell/sed
 github.com/0magnet/websh/web
 github.com/0magnet/websh/widget
-# github.com/0magnet/winbox-go v0.0.1-0.20261209190817-762628519ad4
+# github.com/0magnet/winbox-go v0.0.1-0.20261209190905-4d4320174f0a
 ## explicit; go 1.26.0
 github.com/0magnet/winbox-go
 # github.com/0magnet/xterm-go v0.0.1-0.20261204230106-4893855c23a6
 ## explicit; go 1.24
 github.com/0magnet/xterm-go
 github.com/0magnet/xterm-go/vt
-# github.com/benhoyt/goawk v1.32.0
+# github.com/benhoyt/goawk v1.33.0
 ## explicit; go 1.20
 github.com/benhoyt/goawk/internal/ast
 github.com/benhoyt/goawk/internal/compiler
