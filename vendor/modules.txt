@@ -13,12 +13,12 @@ github.com/0magnet/calvin/clihelp
 # github.com/0magnet/img2txt-go v0.0.1-0.20261209190716-9fb33547bf7e
 ## explicit; go 1.26.0
 github.com/0magnet/img2txt-go/shape
-# github.com/0magnet/termanim v0.0.1-0.20261209192248-b58a2cc06936
+# github.com/0magnet/termanim v0.0.1-0.20261210211331-8b8b1c034fde
 ## explicit; go 1.26.0
 github.com/0magnet/termanim/canvas
 github.com/0magnet/termanim/matrix
 github.com/0magnet/termanim/matrix/backdrop
-# github.com/0magnet/websh v0.0.1-0.20261210210426-6ba74935ca4c
+# github.com/0magnet/websh v0.0.1-0.20261211221204-fb130dd51198
 ## explicit; go 1.27.0
 github.com/0magnet/websh/progressive
 github.com/0magnet/websh/shell
@@ -84,7 +84,7 @@ github.com/mattn/go-colorable
 # github.com/mattn/go-isatty v0.0.24
 ## explicit; go 1.20
 github.com/mattn/go-isatty
-# github.com/mattn/go-runewidth v0.0.32
+# github.com/mattn/go-runewidth v0.0.33
 ## explicit; go 1.23
 github.com/mattn/go-runewidth
 # github.com/spf13/cobra v1.10.2
