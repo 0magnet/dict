@@ -5,8 +5,8 @@ go 1.27.0
 require (
 	github.com/0magnet/afero v1.15.1-0.20261003211811-482680d00992
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
-	github.com/0magnet/termanim v0.0.1-0.20261213201512-d2d2eadeb32f
-	github.com/0magnet/websh v0.0.1-0.20261214225938-a0cac2c52995
+	github.com/0magnet/termanim v0.0.1-0.20261214230656-5c66ba2d0594
+	github.com/0magnet/websh v0.0.1-0.20261216012648-66368c7fc3bf
 	github.com/clipperhouse/displaywidth v0.11.0
 	github.com/gdamore/tcell/v3 v3.6.0
 	github.com/spf13/cobra v1.10.2
@@ -16,9 +16,9 @@ require (
 )
 
 require (
-	github.com/0magnet/bottle v0.0.1-0.20261210171325-9462206cff50 // indirect
+	github.com/0magnet/bottle v0.0.1-0.20261215212404-2f365bc61770 // indirect
 	github.com/0magnet/img2txt-go v0.0.1-0.20261209190716-9fb33547bf7e // indirect
-	github.com/0magnet/winbox-go v0.0.1-0.20261214225638-9c95b10f1c59 // indirect
+	github.com/0magnet/winbox-go v0.0.1-0.20261216012342-f688cfcae4d1 // indirect
 	github.com/0magnet/xterm-go v0.0.1-0.20261204230106-4893855c23a6 // indirect
 	github.com/benhoyt/goawk v1.33.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
@@ -26,7 +26,7 @@ require (
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/gdamore/encoding v1.0.1 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
-	github.com/itchyny/gojq v0.12.20 // indirect
+	github.com/itchyny/gojq v0.12.21 // indirect
 	github.com/itchyny/timefmt-go v0.1.9 // indirect
 	github.com/ivanpirog/coloredcobra v1.0.2-0.20261108023330-9f19e1d2ab67 // indirect
 	github.com/lucasb-eyer/go-colorful v1.4.1 // indirect
