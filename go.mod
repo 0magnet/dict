@@ -6,7 +6,7 @@ require (
 	github.com/0magnet/afero v1.15.1-0.20261003211811-482680d00992
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/termanim v0.0.1-0.20261227121100-a1b252fe578c
-	github.com/0magnet/websh v0.0.1-0.20261228143718-e8b47a23b5c3
+	github.com/0magnet/websh v0.0.1-0.20261228144129-e4183c19a239
 	github.com/clipperhouse/displaywidth v0.11.0
 	github.com/gdamore/tcell/v3 v3.6.0
 	github.com/spf13/cobra v1.10.2
